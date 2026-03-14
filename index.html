@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LostTrip – The Travel Website That Gets You Lost</title>
+    <!-- Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="light-mode">
+    <!-- Troll Dialog -->
+    <div id="dialog-overlay" class="hidden">
+        <div class="dialog-box">
+            <p id="dialog-message"></p>
+            <div class="dialog-buttons">
+                <!-- Red button = OK / Yes, Green button = Cancel / No -->
+                <button id="dialog-btn-red" class="btn-red"></button>
+                <button id="dialog-btn-green" class="btn-green"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login-page" class="page-container">
+        <div class="login-card">
+            <h1>LostTrip</h1>
+            <p>Welcome back. Please log in.</p>
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="login-email" placeholder="you@example.com">
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="login-password" placeholder="••••••••">
+            </div>
+            <div class="button-container">
+                <button id="login-btn" class="primary-btn">Login</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard-page" class="page-container hidden">
+        <nav class="navbar">
+            <div class="nav-brand">LostTrip</div>
+            <ul class="nav-links">
+                <!-- Navigation that lies -->
+                <li><a href="#" id="nav-flights">Flights</a></li>
+                <li><a href="#" id="nav-hotels">Hotels</a></li>
+                <li><a href="#" id="nav-packages">Packages</a></li>
+                <li><a href="#" id="nav-destinations">Destinations</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="outline-btn">Dark Mode</button>
+                <div class="logout-wrapper">
+                    <button id="logout-btn" class="outline-btn outline-red">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <main id="main-content" class="content-area">
+            <!-- Hero Search -->
+            <section id="hero-section" class="content-section">
+                <div class="hero-search">
+                    <h2>Where do you want to travel?</h2>
+                    <div class="search-box">
+                        <input type="text" id="destination-search" placeholder="Where do you want to travel?">
+                        <button id="hero-search-btn" class="primary-btn">Search</button>
+                    </div>
+                    <div class="sample-results">
+                        <span class="dest-suggestion">Paris</span>
+                        <span class="dest-suggestion">Tokyo</span>
+                        <span class="dest-suggestion">Bali</span>
+                        <span class="dest-suggestion">Dubai</span>
+                        <span class="dest-suggestion">Rome</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Controlled Escape Zone for Logout Button -->
+            <div id="escape-zone" class="escape-zone-container"></div>
+
+            <!-- Popular Hotels (Target of 'Flights' link) -->
+            <section id="hotels-section" class="content-section">
+                <h3>Popular Destinations</h3>
+                <div class="card-grid">
+                    <div class="hotel-card">
+                        <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=600&q=80"
+                            alt="Paris" class="card-img">
+                        <div class="card-content">
+                            <h4>Paris Grand Hotel</h4>
+                            <p class="hotel-location">Paris</p>
+                            <p class="hotel-price">&#8377;8,500 / night</p>
+                            <button class="primary-btn book-hotel-btn">Book Hotel</button>
+                        </div>
+                    </div>
+                    <div class="hotel-card">
+                        <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=600&q=80"
+                            alt="Tokyo" class="card-img">
+                        <div class="card-content">
+                            <h4>Tokyo Sky Suites</h4>
+                            <p class="hotel-location">Tokyo</p>
+                            <p class="hotel-price">&#8377;10,200 / night</p>
+                            <button class="primary-btn book-hotel-btn">Book Hotel</button>
+                        </div>
+                    </div>
+                    <div class="hotel-card">
+                        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=600&q=80"
+                            alt="Bali" class="card-img">
+                        <div class="card-content">
+                            <h4>Bali Ocean Resort</h4>
+                            <p class="hotel-location">Bali</p>
+                            <p class="hotel-price">&#8377;7,900 / night</p>
+                            <button class="primary-btn book-hotel-btn">Book Hotel</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Map -->
+            <section id="destinations-section" class="content-section">
+                <h3>Explore Map</h3>
+                <div class="map-container">
+                    <div id="interactive-map" class="interactive-map">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg"
+                            alt="World Map" class="world-map-img">
+                        <!-- Map markers that shift slightly on click/hover -->
+                        <div class="map-marker" style="top: 30%; left: 48%;" data-city="Paris"></div>
+                        <div class="map-marker" style="top: 38%; left: 85%;" data-city="Tokyo"></div>
+                        <div class="map-marker" style="top: 60%; left: 78%;" data-city="Bali"></div>
+                        <div class="map-marker" style="top: 45%; left: 62%;" data-city="Dubai"></div>
+                        <div class="map-marker" style="top: 35%; left: 52%;" data-city="Rome"></div>
+                        <div class="map-marker" style="top: 35%; left: 24%;" data-city="New York"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Flights Section -->
+            <section id="flights-section" class="content-section">
+                <h3>Available Flights</h3>
+                <p id="hotel-flight-message" class="error-message hidden"
+                    style="margin-bottom:1.5rem; text-align:left; color: var(--primary-color);">You'll need a flight to
+                    reach this hotel.</p>
+                <div class="flights-grid">
+                    <div class="flight-card">
+                        <div class="flight-route">Chennai &rarr; Tokyo</div>
+                        <div class="flight-price" data-base="42000">&#8377;42,000</div>
+                        <div class="flight-actions">
+                            <button class="primary-btn flight-btn-confirm">Confirm</button>
+                            <button class="outline-btn flight-btn-cancel">Cancel</button>
+                        </div>
+                    </div>
+                    <div class="flight-card">
+                        <div class="flight-route">New York &rarr; Paris</div>
+                        <div class="flight-price" data-base="35000">&#8377;35,000</div>
+                        <div class="flight-actions">
+                            <button class="primary-btn flight-btn-confirm">Confirm</button>
+                            <button class="outline-btn flight-btn-cancel">Cancel</button>
+                        </div>
+                    </div>
+                    <div class="flight-card">
+                        <div class="flight-route">Dubai &rarr; Rome</div>
+                        <div class="flight-price" data-base="28000">&#8377;28,000</div>
+                        <div class="flight-actions">
+                            <button class="primary-btn flight-btn-confirm">Confirm</button>
+                            <button class="outline-btn flight-btn-cancel">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Packages Section -->
+            <section id="packages-section" class="content-section">
+                <h3>Curated Packages</h3>
+                <div class="card-grid">
+                    <div class="image-card">
+                        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=600&q=80"
+                            alt="Dubai" class="card-img">
+                        <div class="card-content">
+                            <h4>Desert Safari</h4>
+                            <p>Dubai, UAE</p>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=600&q=80"
+                            alt="Rome" class="card-img">
+                        <div class="card-content">
+                            <h4>Historic Rome</h4>
+                            <p>Rome, Italy</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seat Selection Section -->
+            <section id="seat-selection-section" class="content-section">
+                <h3>Select Your Seat</h3>
+                <div class="seat-grid" id="seat-grid">
+                    <!-- Seats will be generated by JS -->
+                </div>
+                <p id="seat-message" class="error-message hidden"></p>
+            </section>
+
+            <!-- Intentional long scroll for Reversed Scroll violation -->
+            <div style="height: 1200px; display: flex; justify-content: center; align-items: center; color: #9ca3af;">
+                <p>Keep scrolling... it's a long way up.</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

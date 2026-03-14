@@ -1,0 +1,641 @@
+:root {
+    --bg-color: #f9fafb;
+    --text-color: #111827;
+    --card-bg: #ffffff;
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --border-color: #e5e7eb;
+    --dialog-bg: #ffffff;
+    --red-btn: #ef4444;
+    /* Used for OK/Yes to break convention */
+    --green-btn: #10b981;
+    /* Used for Cancel/No to break convention */
+}
+
+body.dark-mode {
+    --bg-color: #111827;
+    --text-color: #f9fafb;
+    --card-bg: #1f2937;
+    --primary-color: #3b82f6;
+    --primary-hover: #2563eb;
+    --border-color: #374151;
+    --dialog-bg: #1f2937;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+    overflow-x: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.page-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Dialog Styles --- */
+#dialog-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.dialog-box {
+    background: var(--dialog-bg);
+    padding: 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+    border: 1px solid var(--border-color);
+}
+
+#dialog-message {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+}
+
+.dialog-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.dialog-buttons button {
+    flex: 1;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: white;
+    transition: opacity 0.2s;
+}
+
+.dialog-buttons button:hover {
+    opacity: 0.9;
+}
+
+.btn-red {
+    background-color: var(--red-btn) !important;
+}
+
+.btn-green {
+    background-color: var(--green-btn) !important;
+}
+
+/* --- Login Page --- */
+#login-page {
+    justify-content: center;
+    align-items: center;
+}
+
+.login-card {
+    background: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    border: 1px solid var(--border-color);
+}
+
+.login-card h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-align: center;
+    color: var(--primary-color);
+}
+
+.login-card p {
+    color: #6b7280;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+body.dark-mode .login-card p {
+    color: #9ca3af;
+}
+
+.input-group {
+    margin-bottom: 1.25rem;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-color);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+    border-color: var(--primary-color);
+}
+
+.button-container {
+    position: relative;
+    height: 48px;
+    margin-top: 2rem;
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s ease;
+    width: 100%;
+    height: 100%;
+}
+
+.primary-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+#login-btn {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: auto;
+    padding: 0.5rem 1rem;
+    height: auto;
+    font-size: 0.875rem;
+}
+
+/* --- Navbar --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.outline-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.outline-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.outline-red:hover {
+    border-color: var(--red-btn);
+    color: var(--red-btn);
+}
+
+.logout-wrapper {
+    position: relative;
+    width: 85px;
+    height: 38px;
+}
+
+#logout-btn {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    transition: transform 0.2s ease;
+}
+
+/* --- Dashboard --- */
+.content-area {
+    padding: 2rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.content-section {
+    margin-bottom: 5rem;
+}
+
+.content-section h3 {
+    font-size: 1.75rem;
+    margin-bottom: 2rem;
+    font-weight: 700;
+}
+
+/* --- Hero Search --- */
+.hero-search {
+    text-align: center;
+    padding: 5rem 0 3rem;
+}
+
+.hero-search h2 {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+    font-weight: 800;
+}
+
+.search-box {
+    display: flex;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+    gap: 0.75rem;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 1.125rem;
+    background: var(--card-bg);
+    color: var(--text-color);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.search-box button {
+    width: auto;
+    padding: 0 2rem;
+    border-radius: 12px;
+}
+
+.sample-results {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.dest-suggestion {
+    cursor: pointer;
+    font-weight: 500;
+    color: #6b7280;
+    transition: color 0.2s;
+}
+
+.dest-suggestion:hover {
+    color: var(--primary-color);
+}
+
+/* --- Cards --- */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2.5rem;
+}
+
+.image-card,
+.hotel-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--border-color);
+    transition: transform 0.2s;
+}
+
+.image-card:hover,
+.hotel-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-content {
+    padding: 1.5rem;
+}
+
+.card-content h4 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.card-content p {
+    color: #6b7280;
+}
+
+.hotel-location {
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+}
+
+.hotel-price {
+    font-weight: 700;
+    color: var(--primary-color) !important;
+    font-size: 1.125rem;
+    margin-bottom: 1.25rem !important;
+}
+
+.book-hotel-btn {
+    width: 100%;
+}
+
+.card-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-content {
+    padding: 1.5rem;
+}
+
+.card-content h4 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.card-content p {
+    color: #6b7280;
+}
+
+/* --- Map --- */
+.map-container {
+    background: #e0e7ff;
+    height: 500px;
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+body.dark-mode .map-container {
+    background: #1e3a8a;
+}
+
+.world-map-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+}
+
+.map-marker {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.3);
+    transition: transform 0.15s ease-out;
+    /* snap fast for frustration */
+    z-index: 10;
+}
+
+.map-marker::after {
+    content: attr(data-city);
+    position: absolute;
+    top: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--card-bg);
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    pointer-events: none;
+    color: var(--text-color);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    white-space: nowrap;
+}
+
+/* --- Flights --- */
+.flights-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.flight-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card-bg);
+    padding: 2rem 2.5rem;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.flight-route {
+    font-size: 1.25rem;
+    font-weight: 600;
+    flex: 1;
+}
+
+.flight-price {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-right: 3rem;
+    min-width: 140px;
+    text-align: right;
+}
+
+.flight-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.flight-actions button {
+    width: auto;
+}
+
+/* --- Seats --- */
+.seat-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.seat {
+    aspect-ratio: 1;
+    background: var(--card-bg);
+    border: 2px solid var(--border-color);
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s;
+    font-size: 0.875rem;
+}
+
+.seat:hover {
+    border-color: var(--primary-color);
+}
+
+.seat.selected {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.error-message {
+    color: var(--red-btn);
+    text-align: center;
+    margin-top: 1.5rem;
+    font-weight: 600;
+    font-size: 1.125rem;
+}
+
+/* --- Escape Zone --- */
+.escape-zone-container {
+    width: 100%;
+    height: 250px;
+    /* provides enough height below the search bar for the 200px drop */
+    pointer-events: none;
+    /* so it doesn't block other clicks */
+}
+
+/* ==========================================
+   FEATURE: Intentionally Bad Responsiveness 
+   UX violated: Responsive consistency
+   ========================================== */
+@media (max-width: 768px) {
+
+    /* Wrap nav awkwardly, break flex layout */
+    .nav-links {
+        flex-direction: column;
+        gap: 0.1rem;
+        margin-left: -20px;
+    }
+
+    /* Force logout wrapper to overlay unpredictably */
+    .logout-wrapper {
+        margin-top: -15px;
+        margin-right: -10px;
+    }
+
+    /* Squeeze search box into overlapping elements */
+    .search-box {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .search-box input {
+        margin-bottom: -10px;
+        z-index: 5;
+    }
+
+    /* Break card aspect ratios and overflow */
+    .card-grid {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+        /* extreme squeeze */
+    }
+
+    .image-card,
+    .hotel-card {
+        margin-bottom: -30px;
+        /* overlapping cards */
+        z-index: 2;
+    }
+
+    .card-img {
+        width: 110%;
+        /* Overflow the container */
+        height: 150px;
+        margin-left: -15px;
+        opacity: 0.9;
+    }
+
+    .flight-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: -10px;
+        /* overlapping text */
+    }
+}
